@@ -1,3 +1,7 @@
+import os
+from datetime import timedelta
+from flask_jwt_extended import JWTManager
+
 from flask import Flask
 from flask_cors import CORS
 from controllers.AuthController import auth_bp
@@ -6,6 +10,14 @@ from controllers.CapitalHumanoController import capital_humano_bp
 
 app = Flask(__name__)
 CORS(app)  # Permite peticiones desde tus futuros archivos HTML/JS
+# Configuración de seguridad JWT
+app.config["JWT_SECRET_KEY"] = os.environ["JWT_SECRET_KEY"]
+
+# Tiempo de vigencia del token
+app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(hours=8)
+
+# Inicializar JWT
+jwt = JWTManager(app)
 
 # Registrar controladores
 app.register_blueprint(auth_bp)

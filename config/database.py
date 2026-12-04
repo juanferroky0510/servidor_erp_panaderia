@@ -1,3 +1,4 @@
+import os
 import mysql.connector
 from mysql.connector import Error
 
@@ -10,7 +11,7 @@ class Database:
                 port=3306,
                 database="erp_panaderia",
                 user="root",
-                password="1234"
+                password=os.environ["MYSQL_PASSWORD"],
             )
             if conexion.is_connected():
                 return conexion
