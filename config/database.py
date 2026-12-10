@@ -7,10 +7,10 @@ class Database:
     def conectar():
         try:
             conexion = mysql.connector.connect(
-                host="localhost",
+                host="127.0.0.1",
                 port=3306,
                 database="erp_panaderia",
-                user="root",
+                user=os.environ.get("MYSQL_USER", "root"),
                 password=os.environ["MYSQL_PASSWORD"],
             )
             if conexion.is_connected():

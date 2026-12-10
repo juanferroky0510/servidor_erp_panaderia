@@ -204,10 +204,19 @@ def buscar_movimientos():
     "/api/movimientos/productos",
     methods=["GET"]
 )
-@requiere_movimientos
 def obtener_productos():
 
     try:
+        verify_jwt_in_request()
+        rol = get_jwt().get("rol", "").strip().lower()
+
+        if rol not in ["administrador", "almacenista", "panadero"]:
+            return respuesta(
+                "0",
+                "No tienes permisos para consultar productos.",
+                None,
+                403
+            )
 
         productos = MovimientosModel.obtener_productos()
 
@@ -225,7 +234,6 @@ def obtener_productos():
             None,
             500
         )
-
 
 # ==================================================
 # CONSULTAR PRODUCTO POR ID

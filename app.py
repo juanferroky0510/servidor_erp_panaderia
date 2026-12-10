@@ -10,12 +10,18 @@ from controllers.CapitalHumanoController import capital_humano_bp
 from controllers.InventarioController import inventario_bp
 from controllers.KardexController import kardex_bp
 from controllers.MovimientosController import movimientos_bp
-
+from controllers.ProduccionController import produccion_bp
 
 app = Flask(__name__)
-CORS(app)  # Permite peticiones desde tus futuros archivos HTML/JS
-# Configuración de seguridad JWT
-app.config["JWT_SECRET_KEY"] = os.environ["JWT_SECRET_KEY"]
+CORS(app, resources={r"/*": {"origins": "*"}}, allow_headers="*", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"])
+
+@app.after_request
+def add_pna_header(response):
+    response.headers["Access-Control-Allow-Private-Network"] = "true"
+    return response
+
+# Configuración de seguridad JWT (con respaldo por si no está cargada en la terminal)
+app.config["JWT_SECRET_KEY"] = os.environ.get("JWT_SECRET_KEY", "clave_secreta_panaderia_dev")
 
 # Tiempo de vigencia del token
 app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(hours=8)
@@ -30,8 +36,7 @@ app.register_blueprint(capital_humano_bp)
 app.register_blueprint(inventario_bp)
 app.register_blueprint(kardex_bp)
 app.register_blueprint(movimientos_bp)
+app.register_blueprint(produccion_bp)
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)
-
-    
